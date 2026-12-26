@@ -1,0 +1,44 @@
+local worlds = {
+    { name = "Moon", gravity = 2 },
+    { name = "Mars", gravity = 4 },
+    { name = "Earth", gravity = 10 },
+}
+
+local function ask(question)
+    io.write(question)
+    return tonumber(io.read())
+end
+
+local function draw(height)
+    for level = 10, 1, -1 do
+        local picture = "|"
+        if level == math.ceil(height / 10) then
+            picture = "|   A"
+        end
+        print(picture)
+    end
+    print("=========")
+end
+
+print("Moon Lander!")
+for number, place in ipairs(worlds) do
+    print(number .. ". " .. place.name)
+end
+local world = worlds[ask("Land where? ")]
+
+local height = 100
+local speed = 10
+
+while height > 0 do
+    draw(height)
+    print("Height: " .. height .. "  Speed: " .. speed)
+    local burn = ask("Burn: ")
+    speed = speed + world.gravity - burn
+    height = height - speed
+end
+
+if speed <= 5 then
+    print(world.name .. " landing!")
+else
+    print("Crunch! Too fast.")
+end
